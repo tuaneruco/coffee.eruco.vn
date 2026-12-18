@@ -508,6 +508,83 @@ button {
 }
 
 /* ==========================================================================
+   Old Saigon Heritage Section
+   ========================================================================== */
+.saigon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.35rem;
+}
+
+.saigon-card {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  background: #fff;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.saigon-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.saigon-card__img {
+  position: relative;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.saigon-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.saigon-card:hover .saigon-card__img img {
+  transform: scale(1.06);
+}
+
+.saigon-card__tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(28, 20, 16, 0.82);
+  color: var(--text-gold);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.saigon-card__body {
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.saigon-card__body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+  line-height: 1.2;
+}
+
+.saigon-card__body p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* ==========================================================================
    Leather Craft Section
    ========================================================================== */
 .leather-showcase {
@@ -998,7 +1075,8 @@ button {
 .lightbox__close,
 .lightbox__nav {
   position: fixed;
-  background: rgba(255, 255, 255, 0.12);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.16);
   color: #fff;
   width: 46px;
   height: 46px;
@@ -1038,6 +1116,7 @@ button {
 @media (max-width: 992px) {
   .hero__grid,
   .concept-grid,
+  .saigon-grid,
   .menu-layout,
   .contact-grid {
     grid-template-columns: 1fr;
@@ -1201,6 +1280,41 @@ button {
     width: 38px;
     height: 38px;
     font-size: 1.05rem;
+  }
+
+  /* Old Saigon Heritage compact 1-col horizontal or 2-col on mobile */
+  .saigon-grid {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .saigon-card {
+    grid-template-columns: 120px 1fr;
+  }
+
+  .saigon-card__img {
+    min-height: 125px;
+  }
+
+  .saigon-card__tag {
+    top: 0.45rem;
+    left: 0.45rem;
+    font-size: 0.64rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  .saigon-card__body {
+    padding: 0.85rem 0.95rem;
+  }
+
+  .saigon-card__body h3 {
+    font-size: 1.12rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .saigon-card__body p {
+    font-size: 0.78rem;
+    line-height: 1.42;
   }
 
   /* Leather 2-col compact grid */
